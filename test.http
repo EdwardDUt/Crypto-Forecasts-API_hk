@@ -1,0 +1,18 @@
+### 健康检查
+GET http://localhost:8000/healthz
+Authorization: Bearer taodu3
+
+### 2训练 BTC/ETH/SOL
+POST http://localhost:8000/v1/crypto/lstm/train
+Content-Type: application/json
+Authorization: Bearer taodu3
+
+{
+  "symbols": ["btc", "eth", "sol"],
+  "epochs": 5,
+  "window": 60
+}
+
+### 预测 30 天价格
+GET http://localhost:8000/v1/crypto/lstm?symbols=btc,eth,sol&n_days=30
+Authorization: Bearer taodu3
